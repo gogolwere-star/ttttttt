@@ -22,17 +22,18 @@ textarea{min-height:95px;resize:vertical}.question{background:#f4f0ff;padding:18
 .option.chosen{border:2px solid var(--purple);background:#f4f0ff}.feedback{padding:12px;border-radius:10px;margin-top:12px;background:var(--mint)}
 .progress{height:9px;background:#e7e1f2;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--purple);width:0}
 footer{text-align:center;padding:25px;color:#6c6480;border-top:1px solid #eee}
-.small{font-size:.9rem;color:#6b6380}.pill{display:inline-block;background:#fff2cc;padding:4px 8px;border-radius:7px}
+.small{font-size:.9rem;color:#6b6380}.pill{display:inline-block;background:#a641e0;padding:4px 8px;border-radius:7px}
 @media(max-width:600px){header{padding:22px 16px}nav button{font-size:.85rem}}
 </style></head>
 <body>
 <header><div class="hero">
-<div class="pill">Образовательный проект · 10 класса</div>
+<div class="pill">Индивидуальный проект · 10 класс</div>
 <h1>ПЕРЕВЕДИ ШУТКУ!</h1>
 <p>Интерактивная мастерская английского юмора. Учись находить каламбуры, понимать культурный контекст и создавать естественные русские переводы.</p>
 <nav>
 <button onclick="show('home')">Главная</button><button onclick="show('theory')">Учимся переводить</button>
 <button onclick="show('strategies')">Стратегии</button><button onclick="show('practice')">Практика</button>
+<button onclick="show('quiz')">Квиз</button>
 </nav></div></header>
 <main>
 <section id="home" class="panel active">
@@ -92,7 +93,7 @@ const strategies=[
 ["Создание новой шутки","Новая реплика выполняет ту же комическую функцию в конкретной сцене.","Используется, когда исходную игру слов почти невозможно перенести."]
 ];
 const jokes=[
-["I used to be a banker, but I lost interest.","Раньше я работал в банке, но потерял интерес… и проценты.","interest означает и «интерес», и «проценты»; здесь используется компенсация."],
+["I used to be a banker, but I lost interest.","Раньше я работал в банке, но потерял интерес, как и проценты по вкладам.","interest означает и «интерес», и «проценты»; здесь используется компенсация."],
 ["Why don't scientists trust atoms? Because they make up everything.","Почему учёные не верят атомам? Да потому что те всё время что-то выдумывают — хотя из них действительно всё и состоит.","make up означает «составлять» и «выдумывать»; перевод компенсирует второе значение."],
 ["Why was the math book sad? It had too many problems.","Почему задачник загрустил? У него было слишком много задач — сплошные проблемы!","problems — и «задачи», и «проблемы»; русский вариант сохраняет близкую игру смыслов."],
 ["Time flies like an arrow; fruit flies like a banana.","Время летит, как стрела, а фруктовые мушки обожают бананы.","В оригинале меняется грамматическая функция flies и значение like."],
