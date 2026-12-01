@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Переведи шутку! — интерактивная мастерская юмора</title>
+<style>
+:root{--ink:#28204f;--purple:#5d4aa6;--lav:#eee9fb;--yellow:#ffdc82;--mint:#dff3ef;--pink:#f9e0e8;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(125deg,#30245f,#7663bd);color:white;padding:28px max(5vw,20px) 34px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}nav button{border:1px solid #ffffff80;background:#ffffff18;color:white;padding:9px 13px;border-radius:20px;cursor:pointer}
+.hero{max-width:1000px;margin:auto}.hero h1{font-size:clamp(2rem,5vw,3.7rem);margin:12px 0 4px}.hero p{max-width:700px}
+main{max-width:1000px;margin:28px auto;padding:0 18px}.panel{display:none}.panel.active{display:block}
+h2{font-size:1.8rem;margin-top:0}.lead{font-size:1.08rem;color:#5a5275}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid #e5def2;border-radius:16px;padding:17px;box-shadow:0 5px 16px #32235c0c}
+.card h3{margin-top:0}.tag{display:inline-block;background:var(--lav);padding:4px 9px;border-radius:20px;font-size:.8rem;margin-bottom:8px}
+button.primary{background:var(--purple);color:white;border:0;border-radius:10px;padding:11px 16px;font-weight:bold;cursor:pointer}
+button.secondary{background:var(--yellow);color:var(--ink);border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}select,textarea{width:100%;padding:11px;border:1px solid #cfc6e4;border-radius:10px;font:inherit;margin:7px 0 12px;background:white}
+textarea{min-height:95px;resize:vertical}.question{background:#f4f0ff;padding:18px;border-radius:15px;margin:15px 0}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid #d8d0e8;padding:11px;border-radius:10px;margin:8px 0;cursor:pointer}
+.option.chosen{border:2px solid var(--purple);background:#f4f0ff}.feedback{padding:12px;border-radius:10px;margin-top:12px;background:var(--mint)}
+.progress{height:9px;background:#e7e1f2;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--purple);width:0}
+footer{text-align:center;padding:25px;color:#6c6480;border-top:1px solid #eee}
+.small{font-size:.9rem;color:#6b6380}.pill{display:inline-block;background:#a641e0;padding:4px 8px;border-radius:7px}
+@media(max-width:600px){header{padding:22px 16px}nav button{font-size:.85rem}}
+</style></head>
+<body>
+<header><div class="hero">
+<div class="pill">Индивидуальный проект · 10 класс</div>
+<h1>ПЕРЕВЕДИ ШУТКУ!</h1>
+<p>Интерактивная мастерская английского юмора. Учись находить каламбуры, понимать культурный контекст и создавать естественные русские переводы.</p>
+<nav>
+<button onclick="show('home')">Главная</button><button onclick="show('theory')">Учимся переводить</button>
+<button onclick="show('strategies')">Стратегии</button><button onclick="show('practice')">Практика</button>
+<button onclick="show('quiz')">Квиз</button>
+</nav></div></header>
+<main>
+<section id="home" class="panel active">
+<h2>Юмор тоже нужно переводить</h2><p class="lead">Хороший переводчик передаёт не только слова, но и эффект. Иногда для этого нужно сохранить оригинал, иногда — заменить каламбур или придумать новую шутку.</p>
+<div class="grid">
+<div class="card"><span class="tag">6 групп трудностей</span><h3>Разберись в механизме</h3><p>Многозначность, созвучие, грамматика, идиомы, жанр и интонация.</p></div>
+<div class="card"><span class="tag">7 стратегий</span><h3>Выбери способ</h3><p>От дословного перевода до свободной адаптации.</p></div>
+<div class="card"><span class="tag">4 критерия</span><h3>Оцени результат</h3><p>Понятность, смешность, сохранение смысла и естественность.</p></div>
+</div>
+<div class="question"><b>Главное правило:</b> сначала пойми, почему смешно в оригинале, и только после этого решай, как передать этот эффект по-русски.</div>
+</section>
+<section id="theory" class="panel">
+<h2>Что может мешать переводу?</h2><p class="lead">В одной шутке могут сочетаться сразу несколько трудностей.</p><div class="grid" id="difficultyCards"></div>
+</section>
+<section id="strategies" class="panel">
+<h2>Семь способов перевода</h2><div class="grid" id="strategyCards"></div>
+</section>
+<section id="practice" class="panel">
+<h2>Попробуй перевести</h2><p class="lead">Прочитай оригинал, предложи свою версию и открой пример решения.</p>
+<div class="question"><div class="small" id="practiceCount"></div><h3 id="practiceEn"></h3><label for="myTranslation">Твой вариант:</label><textarea id="myTranslation" placeholder="Напиши свой перевод и объясни, почему он работает..."></textarea>
+<button class="primary" onclick="revealPractice()">Показать пример решения</button> <button class="secondary" onclick="nextPractice()">Следующая шутка</button>
+<div id="practiceAnswer"></div></div>
+</section>
+<section id="quiz" class="panel">
+<h2>Квиз «Переведи шутку»</h2><p class="lead">10 вопросов по материалам проекта. За каждый правильный ответ начисляется 1 балл.</p>
+<div class="progress"><span id="bar"></span></div><div class="small" id="quizStatus"></div>
+<div class="question"><h3 id="quizQuestion"></h3><div id="quizOptions"></div><div id="quizFeedback"></div>
+<button class="primary" id="nextQuestion" onclick="nextQuiz()" disabled>Дальше</button></div>
+</section>
+<section id="game" class="panel">
+<h2>Настольная игра «Переведи шутку!»</h2><p class="lead">Распечатай поле и карточки из комплекта игры, собери 2–5 игроков и начните соревнование переводчиков.</p>
+<div class="grid">
+<div class="card"><h3>Что понадобится</h3><p>Игровое поле и карточки из PDF, кубик, фишки, бумага и ручки.</p></div>
+<div class="card"><h3>Как играть</h3><p>Бросайте кубик, выполняйте задания клеток, определяйте механизм юмора и выбирайте стратегию.</p></div>
+<div class="card"><h3>Как победить</h3><p>Получайте до 8 баллов за перевод по четырём критериям, плюс бонусы за объяснение механизма и стратегии.</p></div>
+</div>
+<p><a href="Настольная_игра_Переведи_шутку.pdf" download>Если PDF находится рядом с сайтом: скачать правила и комплект игры</a></p>
+</section>
+</main>
+<footer>Учебный продукт к индивидуальному проекту «Трудности перевода англоязычных шуток на русский язык» · 2026</footer>
+<script>
+const difficulties=[
+["Многозначность и омонимия","Одно слово имеет несколько значений. Например, interest — «интерес» и «проценты». Если оставить только одно значение, каламбур исчезнет."],
+["Игра на звучании","Омофоны и созвучия могут не совпадать в двух языках. Пример: two-tired звучит как too tired."],
+["Грамматическая двусмысленность","Последовательность слов допускает разные разборы. В Time flies / fruit flies слово flies сначала глагол, затем часть словосочетания."],
+["Идиомы и культурные реалии","Нужно понять переносное значение или узнать культурную отсылку. Буквальное прочтение идиомы иногда и создаёт шутку."],
+["Жанровые шаблоны","Важно сохранить ожидание и развязку. В антишутке буквальный ответ может быть самым удачным."],
+["Интонация и преуменьшение","Understatement — намеренное преуменьшение. Смешно из-за контраста между серьёзной ситуацией и спокойной репликой."]
+];
+const strategies=[
+["Дословный перевод","Сохраняет слова и конструкцию, если комический механизм работает в обоих языках.","Курица перешла дорогу, чтобы попасть на другую сторону."],
+["Замена игры слов","Вместо непереносимого каламбура создаётся другой с похожей функцией.","Для two-tired можно придумать вариант про две уставшие шины."],
+["Компенсация","Утраченный элемент юмора возвращается дополнительным словом или фразой.","«Потерял интерес… и проценты» для banker / interest."],
+["Пояснение","Раскрывает языковой механизм или культурный контекст; подходит для учебного комментария.","Seven ate nine объясняется созвучием ate и eight."],
+["Адаптация","Непривычный элемент заменяется более понятным аналогом.","Идиому piece of cake можно передать через «проще простого» и буквальный образ пирога."],
+["Опущение","Убирает второстепенный элемент, если без него сохраняются смысл и сцена.","Не подходит, если каламбур — единственная причина шутки."],
+["Создание новой шутки","Новая реплика выполняет ту же комическую функцию в конкретной сцене.","Используется, когда исходную игру слов почти невозможно перенести."]
+];
+const jokes=[
+["I used to be a banker, but I lost interest.","Раньше я работал в банке, но потерял интерес, как и проценты по вкладам.","interest означает и «интерес», и «проценты»; здесь используется компенсация."],
+["Why don't scientists trust atoms? Because they make up everything.","Почему учёные не верят атомам? Да потому что те всё время что-то выдумывают — хотя из них действительно всё и состоит.","make up означает «составлять» и «выдумывать»; перевод компенсирует второе значение."],
+["Why was the math book sad? It had too many problems.","Почему задачник загрустил? У него было слишком много задач — сплошные проблемы!","problems — и «задачи», и «проблемы»; русский вариант сохраняет близкую игру смыслов."],
+["Time flies like an arrow; fruit flies like a banana.","Время летит, как стрела, а фруктовые мушки обожают бананы.","В оригинале меняется грамматическая функция flies и значение like."],
+["Why did the chicken cross the road? To get to the other side.","Почему курица перешла дорогу? Чтобы оказаться по другую сторону.","Антишутка: ожидается необычный ответ, но даётся очевидный. Дословность сохраняет эффект."],
+["I'm reading a book about anti-gravity. It's impossible to put down.","Читаю книгу об антигравитации — оторваться невозможно, да и положить её будто нельзя.","put down значит «отложить» и «положить»; использована компенсация."]
+];
+const quiz=[
+["В чём трудность фразы “I lost interest”?",["Одно слово означает «интерес» и «проценты»","Это культурная реалия","Это антишутка"],0,"Interest имеет два значения: «интерес» и «проценты»."],
+["Почему атомы “make up everything”?",["Они придумывают одежду","Make up значит «составлять» и «выдумывать»","Это рифма"],1,"В научном контексте атомы составляют вещество, а разговорное значение — «выдумывать»."],
+["Что означает “too many problems” в шутке про задачник?",["Только неприятности","Только упражнения","И задачи, и проблемы"],2,"Problems может обозначать и задачи, и проблемы."],
+["Что необычного в “Time flies / fruit flies”?",["Грамматическая двусмысленность","Рифма","Культурная отсылка"],0,"Слово flies в двух частях предложения выполняет разные функции."],
+["Почему шутка про курицу — антишутка?",["В ней нет курицы","Ответ намеренно очевиден и буквальный","В ней есть омоним"],1,"Комизм возникает из-за несоответствия ожидания и банального ответа."],
+["Что такое компенсация?",["Полное удаление шутки","Дословный перевод всех слов","Возвращение утраченного эффекта в другом месте"],2,"Комический элемент передаётся дополнительным словом или фразой."],
+["Когда полезно пояснение?",["Когда не хватает языкового или культурного контекста","Всегда вместо перевода","Только для рифм"],0,"Пояснение помогает понять механизм, который иначе останется незаметным."],
+["В чём риск адаптации?",["Она всегда слишком короткая","Можно слишком далеко уйти от исходного смысла","Она не меняет ничего"],1,"Адаптация должна сохранять функцию и не разрушать связь с оригиналом."],
+["Что нужно сделать сначала?",["Выбрать самое смешное русское слово","Перевести каждое слово","Определить, почему смешно в оригинале"],2,"Сначала нужно распознать источник комического эффекта."],
+["Какие четыре критерия используются в проекте?",["Понятность, смешность, смысл, естественность","Длина, рифма, скорость, точность","Грамматика, орфография, стиль, объём"],0,"Перевод оценивается по понятности, смешности, сохранению смысла и естественности."]
+];
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('difficultyCards').innerHTML=difficulties.map(x=>`<article class="card"><span class="tag">Трудность перевода</span><h3>${x[0]}</h3><p>${x[1]}</p></article>`).join('');
+document.getElementById('strategyCards').innerHTML=strategies.map(x=>`<article class="card"><span class="tag">Стратегия</span><h3>${x[0]}</h3><p>${x[1]}</p><p class="small"><b>Пример:</b> ${x[2]}</p></article>`).join('');
+let pi=0;function renderPractice(){document.getElementById('practiceCount').textContent=`Пример ${pi+1} из ${jokes.length}`;document.getElementById('practiceEn').textContent=jokes[pi][0];document.getElementById('myTranslation').value='';document.getElementById('practiceAnswer').innerHTML=''}
+function revealPractice(){document.getElementById('practiceAnswer').innerHTML=`<div class="feedback"><b>Возможный перевод:</b><br>${jokes[pi][1]}<br><br><b>Почему так:</b> ${jokes[pi][2]}<br><br><span class="small">Это один из возможных учебных вариантов. Собственный перевод можно оценить по четырём критериям.</span></div>`}
+function nextPractice(){pi=(pi+1)%jokes.length;renderPractice()}renderPractice();
+let qi=0,score=0,answered=false;
+function renderQuiz(){answered=false;document.getElementById('quizFeedback').innerHTML='';document.getElementById('nextQuestion').disabled=true;document.getElementById('nextQuestion').textContent=qi===quiz.length-1?'Итог':'Дальше';document.getElementById('quizStatus').textContent=`Вопрос ${qi+1} из ${quiz.length} · Баллы: ${score}`;document.getElementById('bar').style.width=`${qi/quiz.length*100}%`;document.getElementById('quizQuestion').textContent=quiz[qi][0];document.getElementById('quizOptions').innerHTML=quiz[qi][1].map((a,i)=>`<button class="option" onclick="answerQuiz(${i})">${a}</button>`).join('')}
+function answerQuiz(n){if(answered)return;answered=true;let q=quiz[qi],ok=n===q[2];if(ok)score++;document.querySelectorAll('#quizOptions button').forEach((b,i)=>{b.disabled=true;if(i===q[2])b.classList.add('chosen')});document.getElementById('quizFeedback').innerHTML=`<div class="feedback"><b>${ok?'Верно!':'Пока не совсем.'}</b> ${q[3]}</div>`;document.getElementById('nextQuestion').disabled=false;document.getElementById('quizStatus').textContent=`Вопрос ${qi+1} из ${quiz.length} · Баллы: ${score}`}
+function nextQuiz(){if(qi<quiz.length-1){qi++;renderQuiz()}else{document.getElementById('quizQuestion').textContent=`Твой результат: ${score} из ${quiz.length}`;document.getElementById('quizOptions').innerHTML='<p>Попробуй ещё раз или перейди к разделу «Учимся переводить», чтобы повторить материал.</p><button class="secondary" onclick="restartQuiz()">Пройти заново</button>';document.getElementById('quizFeedback').innerHTML='';document.getElementById('nextQuestion').disabled=true;document.getElementById('bar').style.width='100%';document.getElementById('quizStatus').textContent='Квиз завершён'}}
+function restartQuiz(){qi=0;score=0;renderQuiz()}renderQuiz();
+</script></body></html>
